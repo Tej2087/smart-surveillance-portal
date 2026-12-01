@@ -1,0 +1,15 @@
+# Secrets and credentials
+.env
+serviceAccountKey.json
+*.json
+
+# Local evidence folders
+accident_evidence/
+fire_evidence/
+captured_faces/
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
