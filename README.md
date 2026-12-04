@@ -1,14 +1,17 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=220&text=AI%20SURVEILLANCE&fontSize=55&fontColor=00F7FF&stroke=FF00A8&animation=twinkling&color=0:080014,50:270A45,100:002B40&desc=INTELLIGENT%20THREAT%20DETECTION%20SYSTEM&descColor=FF4FD8&descSize=14" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=venom&height=200&text=AI%20SURVEILLANCE&fontSize=48&fontColor=00F7FF&stroke=FF00A8&animation=twinkling&color=0:080014,50:270A45,100:002B40&desc=INTELLIGENT%20THREAT%20DETECTION%20SYSTEM&descSize=13&descColor=FF4FD8&descAlignY=72" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=17&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=550&lines=REAL-TIME+AI+SURVEILLANCE;EDGE+AI+%2B+COMPUTER+VISION;DETECT.+ANALYZE.+RESPOND." />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&duration=2500&pause=1000&color=00F7FF&center=true&vCenter=true&width=500&lines=REAL-TIME+AI+SURVEILLANCE;EDGE+AI+%7C+COMPUTER+VISION;DETECT.+ANALYZE.+RESPOND." />
 
-<img src="https://img.shields.io/badge/AI-YOLOv8-FF00A8?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/VISION-OpenCV-00F7FF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/HARDWARE-ESP32-9D4EDD?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/CLOUD-Firebase-FFB800?style=for-the-badge"/>
+<br/>
+
+![Python](https://img.shields.io/badge/Python-080B16?style=flat-square&logo=python&logoColor=00F7FF)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-080B16?style=flat-square&logoColor=FF00A8)
+![OpenCV](https://img.shields.io/badge/OpenCV-080B16?style=flat-square&logo=opencv&logoColor=00F7FF)
+![ESP32](https://img.shields.io/badge/ESP32-080B16?style=flat-square&logo=espressif&logoColor=FF00A8)
+![Firebase](https://img.shields.io/badge/Firebase-080B16?style=flat-square&logo=firebase&logoColor=FFB800)
 
 </div>
 
@@ -16,13 +19,13 @@
 
 ## Overview
 
-An AI-powered smart surveillance system that transforms ordinary webcams into intelligent threat detection systems.
+An AI-powered smart surveillance system that transforms standard webcams into intelligent threat detection systems.
 
-Using computer vision and deep learning, the system monitors live video feeds, identifies potential threats, captures incident evidence and triggers physical alerts through ESP32 hardware.
+Combining computer vision, deep learning and embedded hardware, the system analyses live video feeds, detects potential threats, records incident evidence and activates physical alerts through an ESP32 microcontroller.
 
-## Threat Detection
+## Threat Detection Modules
 
-| MODULE | TECHNOLOGY |
+| Module | Detection Engine |
 |:---|:---|
 | 🔥 Fire Detection | YOLOv8 + HSV Analysis |
 | 🚨 Theft Detection | YOLOv8 + Zone-based State Machine |
@@ -35,50 +38,58 @@ flowchart TD
     A[WEBCAM] --> B[OPENCV]
     B --> C[YOLOv8 AI ENGINE]
     C --> D{THREAT DETECTED?}
-    D -->|YES| E[INCIDENT RECORDING]
-    D -->|YES| F[ESP32 ALERT]
-    E --> G[CLOUDINARY]
-    G --> H[FIREBASE]
-    H --> I[WEB DASHBOARD]
     D -->|NO| B
+    D -->|YES| E[INCIDENT RECORDING]
+    D -->|YES| F[ESP32]
+    F --> G[BUZZER / LED / RELAY]
+    E --> H[CLOUDINARY]
+    H --> I[FIREBASE]
+    I --> J[WEB DASHBOARD]
+
+    style A fill:#101020,stroke:#00F7FF,color:#fff
+    style C fill:#21102F,stroke:#FF00A8,color:#fff
+    style F fill:#102A28,stroke:#00FF9C,color:#fff
+    style J fill:#101020,stroke:#00F7FF,color:#fff
 ```
-
-## Technology Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,cpp,opencv,pytorch,firebase,html,css,js,tailwind,git"/>
-
-</div>
-
-**Core:** Python · OpenCV · NumPy · YOLOv8
-
-**Hardware:** ESP32 · UDP · Buzzer · LEDs · Relay
-
-**Cloud:** Firebase Realtime Database · Cloudinary
-
-**Frontend:** HTML · JavaScript · Tailwind CSS
 
 ## Key Features
 
-- Real-time AI-powered threat detection.
-- Edge-based video processing.
+- Real-time AI-based threat detection.
+- Local video processing using OpenCV.
+- Temporal voting and detection validation.
 - Automated incident video recording.
 - Pre-event frame buffering.
-- Wireless ESP32 hardware alerts.
+- Wireless ESP32 communication.
+- Physical alerts through buzzer, LEDs and relay.
 - Cloud-based evidence storage.
-- Firebase-powered live incident dashboard.
+- Firebase-powered incident synchronization.
+
+## Technology Stack
+
+| Category | Technologies |
+|:---|:---|
+| Language | Python |
+| AI / ML | YOLOv8, Ultralytics |
+| Computer Vision | OpenCV, NumPy |
+| Hardware | ESP32 |
+| Communication | UDP Sockets |
+| Cloud Storage | Cloudinary |
+| Database | Firebase Realtime Database |
+| Frontend | HTML, JavaScript, Tailwind CSS |
 
 ## Project Structure
 
 ```text
-AI-SURVEILLANCE/
+AI-SMART-SURVEILLANCE/
+│
 ├── fire_detector.py
 ├── theft_detector.py
 ├── accident_detector.py
+│
 ├── models/
 ├── hardware/
 ├── dashboard/
+│
 ├── requirements.txt
 └── README.md
 ```
@@ -86,32 +97,32 @@ AI-SURVEILLANCE/
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AI-SURVEILLANCE.git
+git clone https://github.com/YOUR_USERNAME/AI-SMART-SURVEILLANCE.git
 
-cd AI-SURVEILLANCE
+cd AI-SMART-SURVEILLANCE
 
 pip install opencv-python numpy ultralytics
 pip install cloudinary firebase-admin
 ```
 
-Configure model weights, Firebase credentials, Cloudinary credentials and ESP32 network settings before execution.
+Configure model weights, Firebase credentials, Cloudinary credentials and ESP32 network settings before running the detection modules.
 
-## Development Status
+## Project Status
 
-| COMPONENT | STATUS |
-|:---|:---:|
-| Fire Detection | Complete |
-| Theft Detection | Complete |
-| Accident Detection | Complete |
-| ESP32 Integration | Complete |
-| Cloud Evidence Storage | Complete |
-| Live Dashboard | Integrated |
+| Component | Status |
+|:---|:---|
+| Fire Detection | Implemented |
+| Theft Detection | Implemented |
+| Accident Detection | Implemented |
+| ESP32 Integration | Implemented |
+| Cloud Evidence Storage | Implemented |
+| Firebase Synchronization | Implemented |
 
 ---
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=150&color=0:080014,50:270A45,100:002B40&text=SYSTEM%20ONLINE&fontSize=38&fontColor=00F7FF&animation=twinkling&desc=OBSERVE%20%7C%20ANALYZE%20%7C%20RESPOND&descColor=FF00A8&descSize=13" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=venom&height=130&color=0:080014,50:270A45,100:002B40&text=SYSTEM%20ONLINE&fontSize=35&fontColor=00F7FF&animation=twinkling&desc=OBSERVE%20%E2%80%A2%20ANALYZE%20%E2%80%A2%20RESPOND&descColor=FF00A8&descSize=12&descAlignY=75" width="100%"/>
 
 **THE FUTURE OF SURVEILLANCE IS INTELLIGENT.**
 
