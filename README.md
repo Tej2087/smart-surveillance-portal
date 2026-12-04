@@ -1,49 +1,124 @@
+
+<!--
+  GITHUB PROFILE README
+  Replace YOUR_USERNAME with your GitHub username.
+-->
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:09090b,45:2e1065,80:be185d,100:0891b2&height=170&section=header&text=NETWATCH%20//%20SURVEILLANCE&fontSize=36&fontColor=00f3ff&fontAlignY=42&desc=EDGE%20AI%20THREAT%20DETECTION%20%2B%20CLOUD%20TELEMETRY&descAlignY=66&descSize=13&descColor=ff007f" width="100%" />
+# ⚡ TEJENDRA SESHA SAROJ CHEVENDRA
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=16&duration=2400&pause=800&color=FF007F&center=true&vCenter=true&width=660&lines=%5BSYS_ONLINE%5D+YOLOv8+%2B+OPENCV+REAL-TIME+INFERENCE;%5BTHREAT_MATRIX%5D+FIRE+%2F%2F+THEFT+%2F%2F+ACCIDENT+NODES;%5BBUFFER_LOCK%5D+PRE-INCIDENT+ROLLING+FRAME+CAPTURE;%5BUPLINK_ACTIVE%5D+CLOUDINARY+%2B+FIREBASE+TELEMETRY" alt="Cyberpunk Telemetry" />
+### `AI/ML DEVELOPER` • `TECH ENTHUSIAST` • `BUILDER`
+
+*Turning ideas into intelligent systems.*
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&duration=3000&pause=1000&color=00F7FF&center=true&vCenter=true&width=550&lines=Building+with+Artificial+Intelligence;Exploring+Machine+Learning;Developing+Computer+Vision+Systems;Always+Learning.+Always+Building." />
 
 <br/>
 
-<img src="https://img.shields.io/badge/CORE-PYTHON%203.10+-09090b?style=for-the-badge&logo=python&logoColor=00f3ff&labelColor=18181b" alt="Python" />
-<img src="https://img.shields.io/badge/VISION-OPENCV-09090b?style=for-the-badge&logo=opencv&logoColor=ff007f&labelColor=18181b" alt="OpenCV" />
-<img src="https://img.shields.io/badge/NEURAL-YOLOv8-09090b?style=for-the-badge&logo=yolo&logoColor=00f3ff&labelColor=18181b" alt="YOLOv8" />
-<img src="https://img.shields.io/badge/DB-FIREBASE-09090b?style=for-the-badge&logo=firebase&logoColor=facc15&labelColor=18181b" alt="Firebase" />
-<img src="https://img.shields.io/badge/VAULT-CLOUDINARY-09090b?style=for-the-badge&logo=cloudinary&logoColor=ff007f&labelColor=18181b" alt="Cloudinary" />
-<img src="https://img.shields.io/badge/HUD-TAILWIND%20CSS-09090b?style=for-the-badge&logo=tailwind-css&logoColor=00f3ff&labelColor=18181b" alt="Tailwind CSS" />
+[![GitHub](https://img.shields.io/badge/GitHub-0D1117?style=for-the-badge&logo=github&logoColor=white)](https://github.com/YOUR_USERNAME)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F7FF)](YOUR_LINKEDIN_URL)
 
 </div>
 
 ---
 
-### `// 01. SYSTEM_BRIEF`
+## `// 01. ABOUT_ME`
 
-> **STATUS:** `ACTIVE` | **MODE:** `EDGE_AUTONOMOUS` | **LATENCY:** `LOW`
+```python
+class Developer:
 
-**Smart Surveillance Portal** turns a standard webcam feed into an edge threat-detection pipeline. Frames are analyzed locally in real time, buffered prior to trigger events, saved as `.webm` clips, uploaded asynchronously to Cloudinary, and streamed to a Firebase-backed web dashboard.
+    def __init__(self):
+        self.name = "Tejendra Sesha Saroj"
+        self.education = "B.Tech CSE (AI & ML)"
+        self.university = "VIT-AP University"
+        self.graduation = 2029
+
+        self.interests = [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Computer Vision",
+            "Deep Learning",
+            "Software Development"
+        ]
+
+        self.current_focus = "Building intelligent systems"
+
+    def ambition(self):
+        return "Build technology that solves real-world problems."
+
+
+me = Developer()
+```
 
 ---
 
-### `// 02. THREAT_MODULES`
+## `// 02. TECH_STACK`
 
-| ID | MODULE | ENGINE | TRIGGER LOGIC |
-| :--- | :--- | :--- | :--- |
-| `NODE_01` | `fire_detector.py` | `fire_model.pt` + HSV | YOLOv8 detection + HSV flame pixel check (`15/30` frame vote) |
-| `NODE_02` | `theft_detector.py` | `yolov8n.pt` + Hotbox | State machine (`SAFE` -> `WARNING` -> `THEFT`) on target zones |
-| `NODE_03` | `accident_detector.py` | `accident_model.pt` | Sliding-window collision confidence vote (`10/30` frames) |
-| `HUD_00` | `index.html` | Firebase Auth + RTDB | Per-user alert feed with live `.webm` evidence playback |
+<div align="center">
+
+### LANGUAGES
+<img src="https://skillicons.dev/icons?i=python,cpp,c,java,html,css,js" />
+
+### AI / MACHINE LEARNING
+<img src="https://skillicons.dev/icons?i=opencv,pytorch,tensorflow" />
+
+### TOOLS & TECHNOLOGIES
+<img src="https://skillicons.dev/icons?i=git,github,vscode,linux,firebase,tailwind" />
+
+</div>
 
 ---
 
-### `// 03. DATA_PIPELINE`
+## `// 03. FEATURED_PROJECTS`
 
-```text
-[Webcam Feed] -> [OpenCV + Rolling Pre-Buffer] -> [YOLOv8 Inference]
-                                                        |
-               +----------------------------------------+
-               v
-       [Alarm Triggered]
-               |
-               v
-    [Save .webm Clip] -> [Async Upload: Cloudinary] -> [Firebase RTDB] -> [index.html HUD]
+### 🔴 NETWATCH // SURVEILLANCE
+**Edge AI Threat Detection + Cloud Telemetry**
+
+An AI-powered surveillance platform that transforms standard webcam feeds into intelligent threat-detection systems.
+
+- 🔥 Real-time fire detection using YOLOv8 and HSV analysis.
+- 🚨 Theft detection using zone-based state machines.
+- 🚗 Accident detection using sliding-window confidence voting.
+- ☁️ Cloudinary-powered evidence storage.
+- 📡 Firebase-backed real-time monitoring dashboard.
+- 🎥 Automated `.webm` evidence recording.
+
+**Tech:** Python · OpenCV · YOLOv8 · Firebase · Cloudinary · Tailwind CSS
+
+---
+
+## `// 04. GITHUB_ANALYTICS`
+
+<div align="center">
+
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F7FF&icon_color=00F7FF" />
+
+<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F7FF" />
+
+<img width="95%" src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_USERNAME&theme=tokyonight&hide_border=true&background=0D1117&ring=00F7FF&fire=FF00AA&currStreakLabel=00F7FF" />
+
+</div>
+
+---
+
+## `// 05. CURRENT_MISSION`
+
+```bash
+> Exploring advanced AI/ML architectures
+> Improving computer vision applications
+> Building practical AI-powered projects
+> Learning. Experimenting. Shipping.
+```
+
+---
+
+<div align="center">
+
+### `// END_OF_TRANSMISSION`
+
+**"Code. Experiment. Break things. Build better."**
+
+<img src="https://komarev.com/ghpvc/?username=YOUR_USERNAME&style=for-the-badge&color=00F7FF&label=PROFILE+VISITORS" />
+
+</div>
