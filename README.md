@@ -126,4 +126,27 @@ Configure model weights, Firebase credentials, Cloudinary credentials and ESP32 
 
 **THE FUTURE OF SURVEILLANCE IS INTELLIGENT.**
 
+## Contributors
+
+<div align="center">
+
+**THE TEAM BEHIND THE SYSTEM**
+
+| # | Contributor |
+|:---:|:---|
+| 01 | Tejendra Sesha Saroj Chevendra |
+| 02 | Yindukuri Neeraj Shanmukh Sai |
+| 03 | Vinjamuri Murali Krishna |
+| 04 | Golla Jayavardhan |
+| 05 | Kandukuri Albert |
+| 06 | Neelisetty Naga Sai Bharat |
+
+<br/>
+
+<img src="https://img.shields.io/badge/TEAM_SIZE-06-00F7FF?style=for-the-badge&labelColor=080B16"/>
+<img src="https://img.shields.io/badge/PROJECT-ENGINEERING_CLINICS-FF00A8?style=for-the-badge&labelColor=080B16"/>
+
+</div>
+
+
 </div>
