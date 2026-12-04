@@ -30,10 +30,75 @@
 | MODULE ID | DESIGNATION | DETECTION ENGINE | TRIGGER LOGIC |
 | :--- | :--- | :--- | :--- |
 | **`NODE_01`** | **PYRO_SCAN** (`fire_detector.py`) | `fire_model.pt` + HSV Mask | Dual-layer YOLOv8 confidence + HSV thermal pixel ratio (`15/30` frame vote) |
-| **`NODE_02`** | **ZONE_LOCK** (`theft_detector.py`) | `yolov8n.pt` + Hotbox ROI | Deterministic state machine (`SAFE` ➔ `WARNING` ➔ `THEFT`) |
+| **`NODE_02`** | **ZONE_LOCK** (`theft_detector.py`) | `yolov8n.pt` + Hotbox ROI | Deterministic state machine (`SAFE` -> `WARNING` -> `THEFT`) |
 | **`NODE_03`** | **IMPACT_NET** (`accident_detector.py`) | `accident_model.pt` | Sliding-window collision confidence voting (`10/30` frame vote) |
 | **`HUD_00`** | **COMMAND_PORTAL** (`index.html`) | Firebase Auth + RTDB | User-scoped live telemetry feed with inline `.webm` evidence playback |
 
 ---
 
-### `// 03. DATA_PIPELINE`
+### `// 03. DATA_PIPELINE` text
+[ OPTICAL SENSOR ]
+|
+v
++--------------------------+      +------------------------------+
+|  ROLLING PRE-BUFFER      |----->|  YOLOv8 + OPENCV INFERENCE   |
+|  (30-Frame Deque Memory) |      |  Fire // Theft // Accident   |
++--------------------------+      +--------------+---------------+
+|
+[ ALARM TRIGGER ]
+|
+v
++--------------------------+      +------------------------------+
+|  COMMAND CENTER HUD      |<-----|  ASYNC CLOUD UPLINK          |
+|  index.html (Live Feed)  |      |  .webm -> Cloudinary -> RTDB   |
++--------------------------+      +------------------------------+
+
+
+---
+
+### `// 04. DIRECTORY_TREE`
+
+text
+smart-surveillance-portal/
+├── index.html             # Dark-mode Firebase Command Center HUD
+├── fire_detector.py       # Hybrid YOLOv8 + HSV thermal fire scanner
+├── theft_detector.py      # Protected-zone intrusion & theft state machine
+├── accident_detector.py   # Real-time vehicular collision detector
+├── .env.example           # Environment key template
+└── .gitignore             # Blocks local keys, .env, and raw video clips
+
+
+---
+
+### `// 05. DEPLOYMENT_SEQUENCE`
+
+**1. Clone & Install Dependencies**
+bash
+git clone https://github.com/Tej2087/smart-surveillance-portal.git
+cd smart-surveillance-portal
+pip install ultralytics opencv-python numpy cloudinary firebase-admin
+
+
+**2. Inject Environment Keys**
+bash
+cp .env.example .env
+
+Add your CLOUDINARY_API_SECRET and CAMERA_OWNER_UID inside .env
+Place Firebase Admin SDK JSON locally as serviceAccountKey.json (git-ignored)
+
+**3. Execute Edge Node**
+bash
+python fire_detector.py      # Launch Pyro Scanner
+python theft_detector.py     # Launch Zone Lock
+python accident_detector.py  # Launch Impact Net
+
+*(Press **`q`** inside the optical feed window to terminate the node cleanly.)*
+
+**4. Boot Command HUD**
+Open `index.html` in your browser, authenticate via Firebase, and monitor live incoming threat packets scoped to your `CAMERA_OWNER_UID`.
+
+---
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0891b2,30:be185d,70:2e1065,100:09090b&height=60&section=footer" width="100%" />
+</div>
