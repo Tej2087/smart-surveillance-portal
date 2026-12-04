@@ -1,198 +1,265 @@
 
 <div align="center">
 
-# NETWATCH
-### EDGE AI THREAT DETECTION + CLOUD TELEMETRY
+<img src="https://capsule-render.vercel.app/api?type=venom&height=280&text=AI%20SURVEILLANCE&fontSize=58&fontColor=00F7FF&stroke=FF00A8&strokeWidth=2&animation=twinkling&color=0:050510,40:160A32,100:001C2B&desc=INTELLIGENT%20THREAT%20DETECTION%20SYSTEM&descSize=16&descColor=FF4FD8&descAlignY=72" width="100%"/>
 
-<img src="https://img.shields.io/badge/SYSTEM-EDGE_AUTONOMOUS-00F7FF?style=for-the-badge&labelColor=080B12"/>
-<img src="https://img.shields.io/badge/STATUS-ACTIVE-00FF9C?style=for-the-badge&labelColor=080B12"/>
-<img src="https://img.shields.io/badge/AI-YOLOv8-FF00A8?style=for-the-badge&labelColor=080B12"/>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=650&lines=INITIALIZING+SURVEILLANCE+SYSTEM...;AI+THREAT+DETECTION+%7C+EDGE+COMPUTING;REAL-TIME+VISION+%7C+ESP32+INTEGRATION;MONITORING+THE+WORLD%2C+ONE+FRAME+AT+A+TIME." />
 
 <br/>
 
-**Transforming ordinary cameras into intelligent, real-time threat detection systems.**
+<img src="https://img.shields.io/badge/AI%20ENGINE-YOLOv8-FF00A8?style=for-the-badge&labelColor=080B16"/>
+<img src="https://img.shields.io/badge/VISION-OpenCV-00F7FF?style=for-the-badge&labelColor=080B16"/>
+<img src="https://img.shields.io/badge/HARDWARE-ESP32-9D4EDD?style=for-the-badge&labelColor=080B16"/>
+<img src="https://img.shields.io/badge/CLOUD-FIREBASE-FFB800?style=for-the-badge&labelColor=080B16"/>
 
-[Overview](#overview) • [Architecture](#system-architecture) • [Threat Modules](#threat-detection-modules) • [Tech Stack](#technology-stack) • [Installation](#installation)
+<br/><br/>
 
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:090014,50:3B0A55,100:007F91&height=3&section=header" width="100%"/>
+**NOT JUST SURVEILLANCE. INTELLIGENCE IN EVERY FRAME.**
 
 </div>
 
-## Overview
+---
 
-**NETWATCH** is an AI-powered smart surveillance platform designed to transform conventional webcam feeds into intelligent monitoring systems.
+## SYSTEM OVERVIEW
 
-Instead of simply recording footage, NETWATCH analyses live video streams locally using computer vision and deep learning models to identify potentially dangerous events.
+> [!IMPORTANT]
+> **AI-BASED SMART SURVEILLANCE SYSTEM WITH ESP32 HARDWARE INTEGRATION**
 
-When a threat is detected, the system captures incident footage, communicates with embedded hardware, triggers physical alerts, and synchronizes incident data with a cloud-backed monitoring dashboard.
+Traditional surveillance systems depend heavily on human observation. This project introduces an intelligent monitoring approach that combines computer vision, deep learning and embedded hardware to detect potentially dangerous events and initiate automated responses.
 
-The system combines edge AI processing, embedded hardware integration, and cloud telemetry into a unified surveillance pipeline.
+A standard webcam becomes an intelligent surveillance input, continuously analysed by AI models running locally.
 
-### Core Capabilities
+When a configured threat is detected, the system can preserve incident footage, communicate with an ESP32 microcontroller and activate physical alert mechanisms. Incident information and evidence are synchronized with cloud services for centralized monitoring.
 
-| Capability | Description |
-|---|---|
-| 🔥 Fire Detection | YOLOv8 detection combined with HSV flame analysis |
-| 🚨 Theft Detection | Zone-based monitoring and state-machine logic |
-| 🚗 Accident Detection | Sliding-window detection with confidence voting |
-| 🎥 Evidence Capture | Pre-event buffering and incident video recording |
-| ☁️ Cloud Storage | Asynchronous evidence uploads through Cloudinary |
-| 📡 Hardware Alerts | Wireless ESP32 communication and physical alerts |
-| 🖥️ Live Dashboard | Firebase-backed incident monitoring and playback |
+### SYSTEM CAPABILITIES
+
+| MODULE | FUNCTION | TECHNOLOGY |
+|:---|:---|:---|
+| 🔥 FIRE DETECTION | Fire identification | YOLOv8 + HSV |
+| 🚨 THEFT DETECTION | Zone-based suspicious activity | YOLOv8 + State Machine |
+| 🚗 ACCIDENT DETECTION | Accident identification | Custom YOLOv8 Model |
+| 🎥 EVIDENCE CAPTURE | Incident video recording | OpenCV |
+| 📡 HARDWARE RESPONSE | Physical emergency alerts | ESP32 |
+| ☁️ CLOUD TELEMETRY | Evidence and event synchronization | Cloudinary + Firebase |
 
 ---
 
-## System Architecture
+## LIVE SYSTEM ARCHITECTURE
 
-NETWATCH follows an edge-first architecture where computationally intensive AI inference happens locally, while cloud services handle incident storage and dashboard synchronization.
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=1800&pause=500&color=00F7FF&center=true&vCenter=true&width=550&lines=VIDEO+INPUT+%3E+AI+INFERENCE;AI+INFERENCE+%3E+THREAT+VALIDATION;THREAT+VALIDATION+%3E+RESPONSE;RESPONSE+%3E+CLOUD+SYNCHRONIZATION" />
+
+</div>
 
 ```mermaid
 flowchart TD
-    A[WEBCAM / VIDEO INPUT] --> B[OPENCV FRAME CAPTURE]
-    B --> C[YOLOv8 INFERENCE]
-    C --> D{THREAT DETECTED?}
+    A["WEBCAM INPUT"] --> B["OPENCV FRAME CAPTURE"]
+    B --> C["YOLOv8 AI INFERENCE"]
+    C --> D{"THREAT DETECTED?"}
+
     D -->|NO| B
-    D -->|YES| E[THREAT DECISION ENGINE]
-    E --> F[INCIDENT VIDEO CAPTURE]
-    E --> G[ESP32 UDP SIGNAL]
-    G --> H[BUZZER / LED / RELAY]
-    F --> I[CLOUDINARY UPLOAD]
-    I --> J[FIREBASE REALTIME DATABASE]
-    J --> K[NETWATCH WEB DASHBOARD]
+    D -->|YES| E["THREAT VALIDATION"]
+
+    E --> F["INCIDENT VIDEO RECORDING"]
+    E --> G["ESP32 UDP COMMUNICATION"]
+
+    G --> H["BUZZER + LED + RELAY"]
+
+    F --> I["CLOUDINARY STORAGE"]
+    I --> J["FIREBASE REALTIME DATABASE"]
+
+    J --> K["WEB MONITORING DASHBOARD"]
+
+    style A fill:#101020,stroke:#00F7FF,color:#00F7FF
+    style C fill:#21102F,stroke:#FF00A8,color:#FFFFFF
+    style E fill:#21102F,stroke:#FF00A8,color:#FFFFFF
+    style H fill:#102A28,stroke:#00FF9C,color:#FFFFFF
+    style K fill:#101020,stroke:#00F7FF,color:#FFFFFF
 ```
 
-### Processing Pipeline
+### PROCESSING PIPELINE
 
-1. **Video Acquisition** – Webcam frames are continuously captured through OpenCV.
-2. **Edge Intelligence** – YOLOv8 models analyse frames for configured threat categories.
-3. **Threat Validation** – Detection confidence, visual filtering and temporal voting validate events.
-4. **Evidence Preservation** – Relevant footage is buffered and recorded locally.
-5. **Hardware Response** – UDP messages communicate threat states to the ESP32.
-6. **Cloud Synchronization** – Incident videos are uploaded asynchronously to Cloudinary.
-7. **Live Monitoring** – Firebase Realtime Database synchronizes incident information with the web dashboard.
+**01 — VIDEO ACQUISITION**
 
----
+Webcam streams are captured using OpenCV and continuously supplied to the AI detection pipeline.
 
-## Threat Detection Modules
+**02 — INTELLIGENT ANALYSIS**
 
-NETWATCH currently contains three primary detection modules.
+YOLOv8 models analyse incoming frames and identify configured threat categories.
 
-### NODE_01 — FIRE DETECTION
+**03 — THREAT VALIDATION**
 
-**Engine:** `fire_model.pt` + HSV Analysis
+Confidence thresholds, HSV filtering and temporal voting logic help validate detections.
 
-A hybrid detection pipeline combining YOLOv8 inference with HSV-based flame pixel analysis.
+**04 — AUTOMATED RESPONSE**
 
-**Detection Logic**
-- YOLOv8 identifies potential fire events.
-- HSV filtering checks for flame-like colour characteristics.
-- A sliding voting window validates detections across multiple frames.
-- An alarm is triggered when at least 15 out of 30 frames vote positive.
+The system communicates with the ESP32 through UDP signals to initiate physical alerts.
 
-**Evidence Handling**
-- Maintains a rolling pre-event frame buffer.
-- Captures incident footage in `.webm` format.
-- Uploads recorded evidence to Cloudinary.
-- Registers the incident in Firebase.
+**05 — EVIDENCE PRESERVATION**
 
-### NODE_02 — THEFT DETECTION
+Incident footage is recorded locally and uploaded asynchronously to Cloudinary.
 
-**Engine:** `yolov8n.pt` + Hotbox State Machine
+**06 — CLOUD SYNCHRONIZATION**
 
-A zone-based surveillance module designed to monitor object movement and suspicious activity within configured target regions.
-
-**Detection Logic**
-
-The system uses spatial intersection checks and a state machine:
-
-| State | Meaning |
-|---|---|
-| SAFE | No suspicious activity |
-| WARNING | Potential intrusion detected |
-| THEFT | Suspicious object removal condition met |
-
-**Evidence Handling**
-- Monitors configured surveillance zones.
-- Tracks objects and their relationship with monitored regions.
-- Records incident footage when theft conditions are satisfied.
-- Uploads evidence and creates a Firebase incident entry.
-
-### NODE_03 — ACCIDENT DETECTION
-
-**Engine:** `accident_model.pt`
-
-A dedicated detection module designed to identify traffic accident events through video-frame analysis.
-
-**Detection Logic**
-- YOLOv8-based accident classification.
-- Confidence threshold of 0.30.
-- Sliding-window voting across 30 frames.
-- At least 10 positive votes required to activate an alert.
-
-**Evidence Handling**
-- Maintains a rolling frame buffer.
-- Records incident footage.
-- Transmits an accident alert to the ESP32.
-- Synchronizes incident information with Firebase.
+Firebase Realtime Database stores incident information for dashboard access.
 
 ---
 
-## Hardware Integration
+## THREAT DETECTION MODULES
 
-NETWATCH extends software-based detection into the physical environment through ESP32 microcontroller integration.
+<div align="center">
 
-| Component | Function |
-|---|---|
-| ESP32 | Receives wireless threat signals |
-| Buzzer | Audible emergency notification |
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2200&pause=1000&color=FF00A8&center=true&vCenter=true&width=450&lines=THREAT+CLASSIFICATION+ENGINE;THREE+INTELLIGENT+DETECTION+NODES;CONTINUOUS+VIDEO+ANALYSIS" />
+
+</div>
+
+### NODE 01 | FIRE DETECTION
+
+`fire_detector.py`
+
+**Detection Engine:** `fire_model.pt` + HSV Analysis
+
+A hybrid detection mechanism designed to identify potential fire events.
+
+- YOLOv8-based fire detection.
+- HSV colour-space flame verification.
+- 30-frame temporal voting window.
+- Minimum 15 positive votes for alarm activation.
+- Rolling pre-event frame buffering.
+- Automatic incident video recording.
+- Cloud evidence synchronization.
+
+### NODE 02 | THEFT DETECTION
+
+`theft_detector.py`
+
+**Detection Engine:** `yolov8n.pt` + Hotbox State Machine
+
+A spatial monitoring system that analyses object interactions within predefined surveillance zones.
+
+**STATE TRANSITION LOGIC**
+
+```text
+          ┌──────────┐
+          │   SAFE   │
+          └────┬─────┘
+               |
+       Suspicious activity
+               |
+               ▼
+          ┌──────────┐
+          │ WARNING  │
+          └────┬─────┘
+               |
+        Theft condition
+          satisfied
+               |
+               ▼
+          ┌──────────┐
+          │  THEFT   │
+          └────┬─────┘
+               |
+          Reset / Clear
+               |
+               ▼
+             SAFE
+```
+
+- Configurable surveillance zones.
+- Object and person intersection checks.
+- State-based threat classification.
+- Automatic incident recording.
+- Cloud evidence storage.
+
+### NODE 03 | ACCIDENT DETECTION
+
+`accident_detector.py`
+
+**Detection Engine:** `accident_model.pt`
+
+A dedicated AI detection module designed to identify accident events through video analysis.
+
+- Custom YOLOv8 accident model.
+- Detection confidence threshold of 0.30.
+- 30-frame sliding voting window.
+- Minimum 10 positive votes for alarm activation.
+- Automatic evidence recording.
+- ESP32 emergency signalling.
+- Firebase incident synchronization.
+
+---
+
+## HARDWARE RESPONSE SYSTEM
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/CONTROLLER-ESP32-00F7FF?style=for-the-badge&labelColor=080B16"/>
+<img src="https://img.shields.io/badge/PROTOCOL-UDP-FF00A8?style=for-the-badge&labelColor=080B16"/>
+
+</div>
+
+The project integrates AI-powered detection with physical hardware to extend automated responses beyond software notifications.
+
+| HARDWARE | RESPONSIBILITY |
+|:---|:---|
+| ESP32 | Wireless command reception |
+| Buzzer | Audible emergency indication |
 | LEDs | Visual alert indication |
-| Relay Module | Switching of compatible external circuits |
+| Relay Module | External circuit switching |
 | Webcam | Live video acquisition |
-| Computer | Local AI inference and processing |
-| Breadboard | Hardware prototyping and connections |
+| Computer | AI inference and processing |
+| Breadboard | Hardware prototyping |
 
-### Communication Protocol
+### COMMUNICATION PROTOCOL
 
-The computer communicates with the ESP32 through UDP socket communication.
+The computer transmits UDP messages to the ESP32 whenever a relevant detection state changes.
 
-The detection modules use state-based messages:
-
-| Signal | Meaning |
-|---|---|
+| SIGNAL | EVENT |
+|:---:|:---|
 | `S` | SAFE |
 | `F` | FIRE |
 | `A` | ACCIDENT |
 
-The theft module also uses the configured alarm-state signalling mechanism.
+The theft module uses its configured alarm-state signalling.
 
-The ESP32 interprets incoming signals and controls the connected output devices according to its firmware.
+The ESP32 interprets received messages and controls the connected hardware outputs according to the firmware.
 
 ---
 
-## Cloud Telemetry
+## CLOUD INTELLIGENCE
 
-NETWATCH uses cloud services to preserve incident evidence and synchronize monitoring information.
+<div align="center">
 
-### Cloudinary
+<img src="https://skillicons.dev/icons?i=firebase" height="55"/>
+&nbsp;&nbsp;&nbsp;
+<img src="https://img.shields.io/badge/CLOUDINARY-8C2EFF?style=for-the-badge&logo=cloudinary&logoColor=white" height="35"/>
+
+</div>
+
+### CLOUDINARY | EVIDENCE STORAGE
+
 - Stores recorded incident videos.
-- Provides remotely accessible evidence URLs.
-- Supports asynchronous uploads to avoid blocking the detection pipeline.
+- Generates remotely accessible evidence URLs.
+- Handles asynchronous video uploads.
+- Preserves incident footage for later review.
 
-### Firebase Realtime Database
-- Stores incident records.
-- Maintains event timestamps and incident categories.
-- Stores evidence URLs and incident resolution status.
-- Supports dashboard synchronization.
+### FIREBASE | REALTIME TELEMETRY
 
-### Incident Record Structure
+- Firebase Authentication.
+- Realtime Database integration.
+- Incident metadata storage.
+- Event timestamps and classifications.
+- Evidence URL synchronization.
+- Incident resolution status.
+
+### INCIDENT DATA STRUCTURE
 
 ```json
 {
   "type": "FIRE",
   "timestamp": "YYYY-MM-DD HH:MM:SS",
-  "media_url": "CLOUD_VIDEO_URL",
+  "media_url": "CLOUDINARY_VIDEO_URL",
   "status": "UNRESOLVED",
   "owner_uid": "CAMERA_OWNER_UID"
 }
@@ -200,46 +267,60 @@ NETWATCH uses cloud services to preserve incident evidence and synchronize monit
 
 ---
 
-## Web Dashboard
+## MONITORING DASHBOARD
 
-The NETWATCH monitoring interface provides a centralized view of surveillance activity.
+The web interface acts as the centralized monitoring layer of the system.
 
-**Dashboard capabilities include:**
+**Dashboard components**
 
 - Firebase Authentication.
 - User-specific incident feeds.
-- Real-time incident updates.
-- Incident classification and status.
-- Cloud-hosted `.webm` evidence playback.
+- Live incident synchronization.
+- Threat classification and timestamps.
+- Cloud-hosted video evidence playback.
+- Incident resolution tracking.
 
 **Frontend:** HTML · Tailwind CSS · JavaScript
 
 ---
 
-## Technology Stack
+## TECHNOLOGY STACK
 
 <div align="center">
 
-| Layer | Technologies |
-|---|---|
-| Core | Python 3.10+ |
-| Computer Vision | OpenCV · NumPy |
-| AI / Deep Learning | YOLOv8 · Ultralytics |
-| Embedded Hardware | ESP32 · UDP |
-| Cloud Storage | Cloudinary |
-| Database | Firebase Realtime Database |
-| Authentication | Firebase Auth |
-| Frontend | HTML · Tailwind CSS · JavaScript |
-| Video Processing | OpenCV VideoWriter |
+### CORE DEVELOPMENT
+
+<img src="https://skillicons.dev/icons?i=python,cpp,html,css,js" />
+
+### COMPUTER VISION & AI
+
+<img src="https://skillicons.dev/icons?i=opencv,pytorch,tensorflow" />
+
+### CLOUD & DEVELOPMENT TOOLS
+
+<img src="https://skillicons.dev/icons?i=firebase,git,github,vscode,linux,tailwind" />
 
 </div>
 
+| CATEGORY | TECHNOLOGY |
+|:---|:---|
+| Programming | Python 3.10+ |
+| Computer Vision | OpenCV, NumPy |
+| Deep Learning | Ultralytics YOLOv8 |
+| Embedded Systems | ESP32 |
+| Communication | UDP Sockets |
+| Cloud Storage | Cloudinary |
+| Database | Firebase Realtime Database |
+| Authentication | Firebase Auth |
+| Frontend | HTML, Tailwind CSS, JavaScript |
+| Video Processing | OpenCV VideoWriter |
+
 ---
 
-## Project Structure
+## PROJECT STRUCTURE
 
 ```text
-NETWATCH/
+AI-SMART-SURVEILLANCE/
 │
 ├── fire_detector.py
 ├── theft_detector.py
@@ -266,34 +347,34 @@ NETWATCH/
 └── README.md
 ```
 
-*Directory names may be adjusted to match the actual repository.*
+*Illustrative repository structure. Adjust folder and file names to match your actual implementation.*
 
 ---
 
-## Installation
+## INSTALLATION & DEPLOYMENT
 
-### Prerequisites
+### SYSTEM REQUIREMENTS
 
 - Python 3.10+
 - Webcam or compatible video input
 - ESP32 development board
-- Required trained YOLOv8 model weights
-- Firebase project and service account credentials
+- Required YOLOv8 model weights
+- Firebase project credentials
 - Cloudinary account
 
-### 1. Clone the Repository
+### INITIALIZE ENVIRONMENT
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/NETWATCH.git
+git clone https://github.com/YOUR_USERNAME/AI-SMART-SURVEILLANCE.git
 
-cd NETWATCH
+cd AI-SMART-SURVEILLANCE
+
+python -m venv venv
 ```
 
-### 2. Create a Virtual Environment
+Activate the environment:
 
 ```bash
-python -m venv venv
-
 # Windows
 venv\Scripts\activate
 
@@ -301,27 +382,27 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### INSTALL DEPENDENCIES
 
 ```bash
 pip install opencv-python numpy ultralytics
 pip install cloudinary firebase-admin
 ```
 
-### 4. Configure Credentials
+### CONFIGURE THE SYSTEM
 
-Configure the following before launching the system:
+Configure the following:
 
-- Cloudinary cloud name and API credentials.
-- Firebase Realtime Database URL.
-- Firebase service account credentials.
-- ESP32 IP address and UDP port.
-- Model weight paths.
+- YOLOv8 model weight paths.
 - Webcam device index.
+- Cloudinary credentials.
+- Firebase service account credentials.
+- Firebase Realtime Database URL.
+- ESP32 IP address and UDP port.
 
-Keep credentials in environment variables or a local configuration file. Never commit private keys or service account JSON files.
+Never upload API secrets, Firebase private keys or service account files to a public repository.
 
-### 5. Launch Detection Modules
+### LAUNCH DETECTION
 
 ```bash
 python fire_detector.py
@@ -335,66 +416,56 @@ python theft_detector.py
 python accident_detector.py
 ```
 
-Run the ESP32 firmware separately after configuring the hardware and network connection.
+Flash the ESP32 firmware separately and ensure that the controller is reachable through the configured network.
 
 ---
 
-## Security & Reliability
+## DEVELOPMENT ROADMAP
 
-- AI inference is performed locally to reduce dependence on continuous cloud processing.
-- Cloud uploads run asynchronously.
-- Firebase access should be restricted using appropriate authentication and database security rules.
-- Private credentials must remain outside version control.
-- Relay connections must be electrically verified before connecting external loads.
-- Detection thresholds should be validated using controlled test scenarios.
+| FEATURE | STATUS |
+|:---|:---:|
+| Webcam video acquisition | COMPLETE |
+| YOLOv8 integration | COMPLETE |
+| Fire detection | COMPLETE |
+| Theft detection | COMPLETE |
+| Accident detection | COMPLETE |
+| ESP32 hardware integration | COMPLETE |
+| Physical alert generation | COMPLETE |
+| Incident video recording | COMPLETE |
+| Cloudinary integration | COMPLETE |
+| Firebase synchronization | COMPLETE |
+| Mobile push notifications | PLANNED |
+| LCD alert display | PLANNED |
+| Advanced fall detection | PLANNED |
+| Expanded threat classification | PLANNED |
 
----
-
-## Development Roadmap
-
-| Feature | Status |
-|---|---|
-| Webcam-based monitoring | Implemented |
-| YOLOv8 threat detection | Implemented |
-| Fire detection | Implemented |
-| Theft detection | Implemented |
-| Accident detection | Implemented |
-| Incident video recording | Implemented |
-| Cloudinary evidence storage | Implemented |
-| Firebase incident synchronization | Implemented |
-| ESP32 hardware integration | Implemented |
-| Mobile push notifications | Planned |
-| LCD alert display | Planned |
-| Advanced fall detection | Planned |
-| Expanded threat classification | Planned |
-
-*Implementation status describes the documented project modules; end-to-end performance and reliability require testing.*
+*Status reflects documented implementation; quantitative accuracy and reliability require controlled testing.*
 
 ---
 
-## Future Scope
+## SECURITY & RELIABILITY
 
-NETWATCH is designed around a modular architecture that can be extended with additional detection models and hardware capabilities.
+- Local AI inference reduces dependence on continuous cloud processing.
+- Asynchronous uploads prevent cloud operations from blocking the detection loop.
+- Firebase security rules should restrict unauthorized access.
+- Private credentials must be stored outside version control.
+- Hardware relay connections must be electrically verified.
+- Detection models require validation under different lighting and environmental conditions.
 
-Potential enhancements include:
-
-- Mobile notifications for remote incident awareness.
-- Expanded suspicious-activity recognition.
-- Fall detection and medical emergency identification.
-- Improved incident analytics and historical reporting.
-- Additional sensor integration.
-- Multi-camera monitoring and centralized management.
+**Note:** This is a prototype and should not be treated as a certified fire, security or emergency-response system.
 
 ---
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:090014,50:3B0A55,100:007F91&height=3&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=venom&height=180&color=0:050510,50:300A50,100:002B40&text=SYSTEM%20ONLINE&fontSize=42&fontColor=00F7FF&stroke=FF00A8&animation=twinkling&desc=INTELLIGENCE%20BEYOND%20SURVEILLANCE&descSize=13&descColor=FF4FD8&descAlignY=75" width="100%"/>
 
-### NETWATCH // INTELLIGENT SURVEILLANCE
+### AI-BASED SMART SURVEILLANCE SYSTEM
 
-**SEE THE THREAT. DETECT THE EVENT. TRIGGER THE RESPONSE.**
+`COMPUTER VISION` &nbsp; `EDGE AI` &nbsp; `EMBEDDED SYSTEMS` &nbsp; `CLOUD TELEMETRY`
 
-`EDGE INTELLIGENCE` &nbsp; `REAL-TIME DETECTION` &nbsp; `CLOUD TELEMETRY`
+**OBSERVE. ANALYZE. DETECT. RESPOND.**
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=14&duration=2500&pause=1000&color=00F7FF&center=true&vCenter=true&width=450&lines=THE+FUTURE+OF+SURVEILLANCE+IS+INTELLIGENT.;END+OF+TRANSMISSION." />
 
 </div>
